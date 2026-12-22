@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Quốc Huynh — Video Editor</title>
+<meta name="description" content="Portfolio của Nguyễn Quốc Huynh, video editor tại Hà Nội: quảng cáo, TVC, short-form, motion graphics, quay chụp, livestream.">
+<style>
+:root{
+  --bg:#fbf7f2; --panel:#ffffff; --line:#e9dfd5; --text:#262b2e; --mute:#6a7278; --soft:#f3ebe2;
+  --accent:#b85f3d; /* đổi màu chủ đạo tại đây */
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:.02em;line-height:1.2;margin-bottom:12px;text-transform:uppercase;font-weight:800}
+.eyebrow{font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:block}
+.lead{color:var(--mute);max-width:620px;margin-bottom:48px}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:10;backdrop-filter:blur(14px);background:rgba(251,247,242,.8);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;letter-spacing:-.01em}
+.logo i{color:var(--accent);font-style:normal}
+nav ul{display:flex;gap:28px;list-style:none;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+nav ul a:hover{color:var(--text)}
+.btn{background:#fff;display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--line);transition:.2s}
+.btn.primary{box-shadow:0 8px 22px rgba(184,95,61,.3);background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn:not(.primary):hover{border-color:var(--text)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:120px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:640px;height:640px;right:-160px;top:10%;background:radial-gradient(circle,rgba(217,138,108,.28),transparent 65%);pointer-events:none}
+.hero h1{font-size:clamp(40px,7.4vw,84px);line-height:1.02;letter-spacing:-.03em;text-transform:uppercase;font-weight:800;margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:19px;color:var(--mute);max-width:560px;margin-bottom:36px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:48px;margin-top:64px;flex-wrap:wrap}
+.stats b{display:block;font-size:34px;letter-spacing:-.03em}
+.stats .logo-co{height:51px;display:flex;align-items:center}.logo-co img{height:34px;width:auto;display:block}
+.stats span{font-size:13px;color:var(--mute)}
+
+/* TIMELINE DECOR */
+
+
+/* ===== TIMELINE PREMIERE / AFTER EFFECTS ===== */
+.nle{margin-top:64px;border-radius:12px;background:#1e1f22;color:#c9cbd0;font:11px/1 ui-monospace,Consolas,monospace;box-shadow:0 24px 60px rgba(40,25,15,.28),0 0 0 1px rgba(0,0,0,.5);overflow:hidden;user-select:none}
+.nle-bar{display:flex;align-items:center;gap:6px;padding:0 12px;height:34px;background:#2a2b2f;border-bottom:1px solid #111}
+.nle-bar .dots{display:flex;gap:6px;margin-right:8px}.nle-bar .dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}
+.nle-bar .dots i:nth-child(2){background:#febc2e}.nle-bar .dots i:nth-child(3){background:#28c840}
+.nle-bar .tab{padding:6px 12px;border-radius:6px 6px 0 0;color:#8d9097;font-size:11px}
+.nle-bar .tab.pr{background:#1e1f22;color:#e6e7ea;box-shadow:inset 0 2px #9999ff}
+.nle-bar .tab.ae{color:#c9b8ff}
+.nle-bar .tab.ae::before{content:"Ae";display:inline-block;margin-right:6px;padding:2px 4px;border-radius:3px;background:#2b1b52;color:#9999ff;font-weight:700}
+.nle-bar .tab.pr::before{content:"Pr";display:inline-block;margin-right:6px;padding:2px 4px;border-radius:3px;background:#2b1b52;color:#9999ff;font-weight:700}
+.nle-bar .tcv{margin-left:auto;color:#9999ff;font-size:13px;font-weight:700;letter-spacing:.06em}
+.nle-body{display:grid;grid-template-columns:46px 1fr}
+.nle-lab{background:#232427;border-right:1px solid #111}
+.nle-lab div,.nle-trk .row{height:30px;display:flex;align-items:center;border-bottom:1px solid #151618}
+.nle-lab div{justify-content:center;color:#8d9097;font-weight:700}
+.nle-lab .ruler-sp{height:22px;border-bottom:1px solid #111}
+.nle-lab .a{color:#6fd39a}.nle-lab .v{color:#8ab4ff}.nle-lab .f{color:#e6a6ff}
+.nle-trk{position:relative;overflow:hidden}
+.nle-rul{height:22px;position:relative;background:#232427;border-bottom:1px solid #111;
+  background-image:repeating-linear-gradient(90deg,#5d6066 0 1px,transparent 1px 3.125%),repeating-linear-gradient(90deg,#8d9097 0 1px,transparent 1px 12.5%);
+  background-size:100% 5px,100% 10px;background-position:0 100%,0 100%;background-repeat:no-repeat}
+.nle-rul span{position:absolute;top:3px;font-size:9px;color:#8d9097;transform:translateX(3px)}
+.nle-trk .row{position:relative;background:repeating-linear-gradient(90deg,transparent 0 12.5%,rgba(255,255,255,.03) 12.5% calc(12.5% + 1px))}
+.c{position:absolute;top:3px;bottom:3px;border-radius:4px;padding:0 7px;display:flex;align-items:center;overflow:hidden;white-space:nowrap;font-style:normal;font-size:10px;color:#fff;opacity:0;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.c[data-fx=fade]{transform:none}
+.c[data-fx=slide]{transform:translateX(-46px)}
+.c[data-fx=slider]{transform:translateX(46px)}
+.c[data-fx=up]{transform:translateY(14px)}
+.c[data-fx=zoom]{transform:scale(.6)}
+.c.on{opacity:1;transform:none}
+.c.v{background:linear-gradient(180deg,#7d7bd6,#5c5ab3)}
+.c.g{background:linear-gradient(180deg,#e58aa8,#c05f82)}
+.c.fx{background:linear-gradient(180deg,#d9a54d,#b0802c)}
+.c.a{background:linear-gradient(180deg,#3d9b6c,#2a7650)}
+.c.a::after{content:"";position:absolute;inset:0;opacity:.5;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 2px,transparent 2px 5px);
+  -webkit-mask:linear-gradient(180deg,transparent 22%,#000 22% 78%,transparent 78%);mask:linear-gradient(180deg,transparent 22%,#000 22% 78%,transparent 78%)}
+.c b{position:relative;z-index:1;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.4);overflow:hidden;text-overflow:ellipsis}
+.kf{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;background:#e6a6ff;transform:rotate(45deg) scale(0);transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+.kf.on{transform:rotate(45deg) scale(1)}
+.kfline{position:absolute;left:8%;right:10%;top:50%;height:1px;background:rgba(230,166,255,.35);opacity:0;transition:opacity .6s}
+.kfline.on{opacity:1}
+.nle-ph{position:absolute;top:0;bottom:0;width:0;z-index:5;pointer-events:none}
+.nle-ph::before{content:"";position:absolute;left:-.5px;top:0;bottom:0;width:1.5px;background:#ff4d4d}
+.nle-ph::after{content:"";position:absolute;left:-6px;top:0;border:6px solid transparent;border-top:9px solid #ff4d4d;border-bottom:0}
+@media(max-width:600px){.nle-body{grid-template-columns:34px 1fr}.c{font-size:9px;padding:0 4px}.nle-bar .tab.ae{display:none}}
+
+/* WORK */
+.filters{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap}
+.filters button{text-transform:uppercase;letter-spacing:.06em;font-weight:600;font-size:13px;background:#fff;border:1px solid var(--line);color:var(--mute);padding:8px 18px;border-radius:999px;cursor:pointer;font-family:inherit;transition:.2s}
+.filters button.on,.filters button:hover{color:var(--text);border-color:var(--accent)}
+.filters button.on{background:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:.25s}
+.card{box-shadow:0 1px 2px rgba(60,40,20,.05)}.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 16px 36px rgba(60,40,20,.12)}
+.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#efe5da,#dccdbd);position:relative;display:grid;place-items:center;overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{width:56px;height:56px;border-radius:50%;background:rgba(38,43,46,.55);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:1;transition:.2s}
+.card:hover .play{background:var(--accent);transform:scale(1.1)}
+.play::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.card .info{padding:18px 20px}
+.card h3{font-size:16px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
+.card .meta{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:20;padding:24px}
+.modal.open{display:grid}
+.modal .box{width:min(960px,100%);aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;position:relative}
+.modal iframe,.modal video{width:100%;height:100%;border:0}
+.modal .x{position:absolute;top:-44px;right:0;background:none;border:0;color:#fff;font-size:30px;cursor:pointer}
+.modal .empty{height:100%;display:grid;place-items:center;color:var(--mute);text-align:center;padding:24px}
+
+/* SKILLS */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools span{padding:10px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.list{list-style:none}.list li{padding:12px 0 12px 22px;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px;position:relative}.list li::before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.bars div{margin-bottom:18px}
+.bars label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.bars label span{color:var(--mute)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+
+/* PROCESS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{padding:28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.step .n{font:600 13px ui-monospace,Consolas,monospace;color:var(--accent);margin-bottom:14px}
+.step h3{margin-bottom:8px;font-size:16px;text-transform:uppercase;letter-spacing:.06em}
+.step p{color:var(--mute);font-size:14px}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:start}
+.avatar{aspect-ratio:4/5;border-radius:var(--radius);background:linear-gradient(160deg,#efe5da,#dccdbd);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.about p{color:var(--mute);margin-bottom:16px}
+.exp{margin-top:32px;border-top:1px solid var(--line)}
+.exp>div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}.exp b{color:var(--text)}.exp>div>div{color:var(--mute);font-size:14px}
+.exp span{color:var(--mute);white-space:nowrap}
+
+/* CONTACT */
+.contact{text-align:center;padding:120px 0}
+.contact h2{font-size:clamp(34px,6vw,64px)}
+.contact .mail{display:inline-block;font-size:clamp(20px,3.4vw,32px);border-bottom:2px solid var(--accent);padding-bottom:4px;margin:24px 0 40px}
+.social{display:flex;gap:24px;justify-content:center;color:var(--mute);font-size:14px;flex-wrap:wrap}
+.social a:hover{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--mute);font-size:13px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+
+/* ===== NỀN TRANG TRÍ ===== */
+body{position:relative;background:var(--bg)}
+.bg-deco{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:
+   radial-gradient(900px 600px at 85% -5%,rgba(217,138,108,.30),transparent 60%),
+   radial-gradient(800px 700px at -10% 35%,rgba(120,150,170,.18),transparent 60%),
+   radial-gradient(900px 600px at 100% 85%,rgba(217,138,108,.20),transparent 60%),
+   var(--bg)}
+.bg-deco::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(38,43,46,.13) 1px,transparent 1.4px);background-size:26px 26px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.bg-deco::after{content:"";position:absolute;inset:-50%;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.ring{position:absolute;border-radius:50%;border:1.5px solid rgba(184,95,61,.28)}
+.ring.r1{width:520px;height:520px;right:-140px;top:90px}
+.ring.r2{width:340px;height:340px;right:-50px;top:180px;border-style:dashed;animation:spin 60s linear infinite}
+.ring.r3{width:220px;height:220px;left:-70px;top:62vh;border-color:rgba(38,43,46,.14)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* dải phim */
+.strip{height:34px;background:#262b2e;position:relative;border-block:1px solid #000;overflow:hidden}
+.strip::before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0 14px,#fbf7f2 14px 30px,transparent 30px 44px);
+  background-size:44px 12px;background-repeat:repeat-x;background-position:0 11px;opacity:.9;border-radius:2px;
+  -webkit-mask:none;animation:film 8s linear infinite}
+@keyframes film{to{background-position:-44px 11px}}
+.strip.slim{height:22px}.strip.slim::before{background-size:44px 8px;background-position:0 7px}
+@media(prefers-reduced-motion:reduce){.strip::before,.ring.r2{animation:none}}
+
+/* thước timeline + khung hero */
+.ruler{height:22px;margin:0 0 28px;border-bottom:1px solid var(--line);
+  background:repeating-linear-gradient(90deg,var(--mute) 0 1px,transparent 1px 12px) 0 100%/100% 6px no-repeat,
+             repeating-linear-gradient(90deg,var(--text) 0 1px,transparent 1px 60px) 0 100%/100% 12px no-repeat;opacity:.45}
+.rec{position:absolute;right:24px;bottom:44px;font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--mute);display:flex;align-items:center;gap:8px;z-index:1}
+.rec i{width:9px;height:9px;border-radius:50%;background:#e03a2e;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.hero .bigword{position:absolute;left:-12px;bottom:-34px;font-weight:900;font-size:clamp(120px,22vw,300px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(38,43,46,.09);pointer-events:none;user-select:none;white-space:nowrap}
+.hero .wrap{position:relative;z-index:1}
+section{position:relative}
+#work{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%)}
+#skills,#about{background:linear-gradient(180deg,var(--soft),#f6ede3)!important}
+#skills::before,#about::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 75%);mask-image:radial-gradient(ellipse at 50% 0,#000,transparent 75%)}
+#skills>.wrap,#about>.wrap{position:relative}
+.contact{background:linear-gradient(180deg,transparent,rgba(217,138,108,.16))}
+.step{background:rgba(255,255,255,.8);backdrop-filter:blur(4px)}
+
+/* thẻ video: nền mờ + ảnh vừa khung (hợp video dọc) */
+.thumb .bgblur{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) brightness(.9);transform:scale(1.1)}
+.thumb img{object-fit:contain!important}
+.thumb .gdrive{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:18px;background:linear-gradient(150deg,#3a4145,#262b2e 70%);color:#fff}
+.thumb .gdrive b{font-size:17px;line-height:1.25;text-transform:uppercase;letter-spacing:.03em;max-width:75%}
+.thumb .gdrive small{color:#dfa088;font:600 11px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}
+.thumb .dur{position:absolute;right:10px;bottom:10px;z-index:1;background:rgba(0,0,0,.65);color:#fff;font:600 11px ui-monospace,Consolas,monospace;padding:3px 7px;border-radius:5px}
+.thumb .ar{position:absolute;left:10px;top:10px;z-index:1;background:rgba(255,255,255,.85);color:#262b2e;font:700 10px ui-monospace,Consolas,monospace;padding:3px 7px;border-radius:5px;letter-spacing:.06em}
+.modal .box.v{aspect-ratio:9/16;height:min(88vh,860px);width:auto;max-width:100%}
+.modal .box.s{aspect-ratio:1/1;height:min(80vh,720px);width:auto;max-width:100%}
+.modal video{background:#000;object-fit:contain}
+
+@media(max-width:820px){
+  nav ul{display:none}
+  .two,.about{grid-template-columns:1fr;gap:32px}
+  .avatar{max-width:280px}
+  section{padding:72px 0}
+}
+@media(prefers-reduced-motion:reduce){.c{transition:none}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="bg-deco"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">QUỐC HUYNH<i>.</i></a>
+    <ul>
+      <li><a href="#work">Dự án</a></li>
+      <li><a href="#skills">Kỹ năng</a></li>
+      <li><a href="#process">Thế mạnh</a></li>
+      <li><a href="#about">Giới thiệu</a></li>
+    </ul>
+    <a href="#contact" class="btn primary" style="padding:9px 20px;font-size:14px">Liên hệ</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="bigword" aria-hidden="true">EDIT</div>
+  <div class="rec" aria-hidden="true"><i></i>REC <span id="tc">00:00:00:00</span></div>
+  <div class="wrap">
+    <span class="eyebrow">Video Editor · Motion · Quay chụp · AI Video</span>
+    <h1>Biến cảnh quay thô thành <em>câu chuyện</em> người xem nhớ.</h1>
+    <p>Mình là Nguyễn Quốc Huynh — video editor đang phụ trách team Media tại Tập đoàn KAROFI. Mình dựng quảng cáo, TVC, video short cho TikTok/Reels/Shorts, motion graphics và cả quay chụp, livestream sự kiện.</p>
+    <div class="cta">
+      <a href="#work" class="btn primary">Xem dự án ▸</a>
+      <a href="https://drive.google.com/drive/folders/1Tf9MOtKKHOYidjA7Zck04aOisKxR5AlE" target="_blank" rel="noopener" class="btn">Portfolio đầy đủ ↗</a>
+      <a href="files/CV_NguyenQuocHuynh_VideoEditor.pdf" download class="btn">Tải CV ↓</a>
+    </div>
+    <div class="stats">
+      <div><b data-count="3">0</b><span>năm làm nghề</span></div>
+      <div><b data-count="5">0</b><span>nơi đã làm việc</span></div>
+      <div><b class="logo-co"><img src="posters/logo-karofi.png" alt="KAROFI"></b><span>hiện phụ trách team Media</span></div>
+    </div>
+    <div class="nle" aria-hidden="true">
+      <div class="nle-bar"><span class="dots"><i></i><i></i><i></i></span><span class="tab pr">Sequence 01</span><span class="tab ae">Comp 1 — Motion</span><span class="tcv" id="nletc">00:00:00:00</span></div>
+      <div class="nle-body">
+        <div class="nle-lab"><div class="ruler-sp"></div><div class="f">FX</div><div class="v">V3</div><div class="v">V2</div><div class="v">V1</div><div class="a">A1</div><div class="a">A2</div></div>
+        <div class="nle-trk" id="nleTrk"><div class="nle-rul" id="nleRul"></div><div class="nle-ph" id="nlePh"></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true"></div>
+<section id="work">
+  <div class="wrap">
+    <div class="ruler" aria-hidden="true"></div>
+    <span class="eyebrow reveal">Dự án chọn lọc</span>
+    <h2 class="reveal">Một số sản phẩm gần đây</h2>
+    <p class="lead reveal">Bấm vào từng video để xem. Lọc theo thể loại để xem đúng thứ bạn cần.</p>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">Tất cả</button>
+      <button data-f="Quảng cáo">Quảng cáo</button>
+      <button data-f="Motion">Motion</button>
+      <button data-f="Social">Social</button>
+      <button data-f="AI">Video AI</button>
+      <button data-f="Phim & Sự kiện">Phim &amp; Sự kiện</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p style="margin-top:32px"><a class="btn" href="https://drive.google.com/drive/folders/1Tf9MOtKKHOYidjA7Zck04aOisKxR5AlE" target="_blank" rel="noopener">Xem toàn bộ portfolio trên Google Drive ↗</a></p>
+  </div>
+</section>
+
+<section id="skills" style="background:var(--soft);border-block:1px solid var(--line)">
+  <div class="wrap two">
+    <div class="reveal">
+      <span class="eyebrow">Kỹ năng chính</span>
+      <h2>Làm được gì</h2>
+      <p class="lead" style="margin-bottom:28px">Từ quay, dựng đến hậu kỳ, motion và ứng dụng AI vào sản xuất.</p>
+      <div class="tools" id="tools"></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Ngoài dựng phim</span>
+      <h2>Việc mình còn đảm nhận</h2>
+      <p class="lead" style="margin-bottom:28px">Kinh nghiệm vận hành thực tế trong các team media và marketing.</p>
+      <ul class="list" id="bars"></ul>
+    </div>
+  </div>
+</section>
+
+<div class="strip slim" aria-hidden="true"></div>
+<section id="process">
+  <div class="wrap">
+    <span class="eyebrow reveal">Thế mạnh</span>
+    <h2 class="reveal">Mình có thể đóng góp gì</h2>
+    <p class="lead reveal">Ba năm làm trong các team media và marketing, từ kênh nhạc YouTube đến thương hiệu gia dụng.</p>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01</div><h3>Dẫn dắt team</h3><p>Điều phối nhân sự, phân chia việc và kiểm soát chất lượng đầu ra của team Media.</p></div>
+      <div class="step reveal"><div class="n">02</div><h3>Sản xuất đa nền tảng</h3><p>Video cho Social, GT, MT, LED, kênh quốc tế và video short TikTok, Reels, Shorts.</p></div>
+      <div class="step reveal"><div class="n">03</div><h3>Quay, dựng, hậu kỳ</h3><p>Làm trọn khâu từ lên ý tưởng, quay chụp, dựng, màu, motion đến livestream sự kiện.</p></div>
+      <div class="step reveal"><div class="n">04</div><h3>Ứng dụng AI</h3><p>Nghiên cứu AI tạo video, ảnh và hướng dẫn đồng nghiệp đưa vào quy trình làm việc.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background:var(--soft);border-block:1px solid var(--line)">
+  <div class="wrap about">
+    <div class="avatar reveal" id="avatar">Ảnh chân dung<br>(thay file avatar.jpg)</div>
+    <div class="reveal">
+      <span class="eyebrow">Giới thiệu</span>
+      <h2>Xin chào, mình là Quốc Huynh.</h2>
+      <p>Mình bắt đầu với các kênh nhạc YouTube, sau đó chuyển sang dựng quảng cáo, TVC, phóng sự và nội dung marketing cho doanh nghiệp. Hiện mình là video editor tại Tập đoàn KAROFI, kiêm điều phối team Media.</p>
+      <p>Mình thích kể chuyện bằng hình ảnh, từ khâu lên ý tưởng, quay chụp đến hậu kỳ, và luôn tìm cách ứng dụng AI để làm việc nhanh và hay hơn. Mong muốn của mình là có môi trường phù hợp để cống hiến và gắn bó lâu dài.</p>
+      <div class="exp">
+        <div><div><b>Tập đoàn KAROFI</b><br>Video Editor, điều phối team Media</div> <span>08/2025 – nay</span></div>
+        <div><div><b>7WEALTH</b><br>Video Editor, quay dựng short, ảnh KOC/KOL</div> <span>05/2024 – 08/2025</span></div>
+        <div><div><b>ISG</b><br>Video Editor, TVC, motion &amp; animation</div> <span>05/2023 – 05/2024</span></div>
+        <div><div><b>SCONNECT CO. LTD</b><br>Video Editor, MV Lyric &amp; kênh YouTube nhạc</div> <span>04/2021 – 04/2023</span></div>
+        <div><div><b>HG MEDIA</b><br>Video Editor, video &amp; thumbnail YouTube</div> <span>08/2020 – 03/2021</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap reveal">
+    <span class="eyebrow">Liên hệ</span>
+    <h2>Kết nối với mình</h2>
+    <p class="lead" style="margin:0 auto 8px">Rất vui được trao đổi về công việc và các cơ hội nghề nghiệp.</p>
+    <a class="mail" href="mailto:aquariusroyal@gmail.com">aquariusroyal@gmail.com</a>
+    <p style="margin:-16px 0 32px"><a class="btn primary" href="files/CV_NguyenQuocHuynh_VideoEditor.pdf" download>Tải CV (PDF) ↓</a></p>
+    <div class="social">
+      <a href="https://fb.com/Has0528" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://drive.google.com/drive/folders/1Tf9MOtKKHOYidjA7Zck04aOisKxR5AlE" target="_blank" rel="noopener">Portfolio (Drive)</a>
+      <a href="https://zalo.me/0964465630" target="_blank" rel="noopener">Zalo: 0964 465 630</a>
+      <a href="tel:0326538585">Hotline: 0326 538 585</a>
+      <span>Hà Nội</span>
+    </div>
+  </div>
+</section>
+
+<div class="strip slim" aria-hidden="true"></div>
+<footer>© <span id="y"></span> Nguyễn Quốc Huynh. Dựng bằng đam mê.</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="box"><button class="x" id="close" aria-label="Đóng">×</button><div id="player" style="width:100%;height:100%"></div></div>
+</div>
+
+<script>
+/* ====== CHỈNH NỘI DUNG TẠI ĐÂY ====== */
+const PROJECTS = [
+  // file: video trong thư mục videos/ · poster: ảnh bìa trong posters/ · r: tỉ lệ (16:9, 9:16, 1:1)
+  {title:"Giới thiệu sản phẩm máy lọc nước S68E", cat:"Quảng cáo", meta:"KAROFI · Video giới thiệu sản phẩm", drive:"1r3qNZsz2hz-0WVUc8e607UIlctDRAz9W", poster:"s68e", dur:"4:04", r:"16:9"},
+  {title:"Giới thiệu sản phẩm máy lọc nước SA66 (Global)", cat:"Quảng cáo", meta:"KAROFI · Bản dành cho thị trường quốc tế", drive:"15hyaZohh01FOkat1Ea2OBa7IOTXqjQbw", poster:"sa66-global", dur:"4:10", r:"16:9"},
+  {title:"Giới thiệu sản phẩm máy lọc nước SA5", cat:"Quảng cáo", meta:"KAROFI · Video giới thiệu sản phẩm", drive:"1Acy27EUc7L-fCUL9cq0d-6Q2_dLpk_BL", poster:"sa5", dur:"2:44", r:"16:9"},
+  {title:"Giới thiệu máy hút bụi", cat:"Quảng cáo", meta:"Video giới thiệu sản phẩm · 4K", drive:"1dqybudCApSE6WK98CC_RYZls6tAtYXsj", poster:"may-hut-bui", dur:"1:00", r:"16:9"},
+  {title:"Mascot KAROFI", cat:"AI", meta:"KAROFI · Xem trên Google Drive", drive:"1pOJ3iJmnzV8yEll3rENGao9JnUwH0qom", r:"16:9"},
+  {title:"Motion Social", cat:"Motion", meta:"Motion graphics cho mạng xã hội", drive:"1dWKDHRhKQJ4f4TLNA3JTkujPpFfEhGks", poster:"motion-social", dur:"0:30", r:"9:16"},
+  {title:"POSM", cat:"Motion", meta:"Hình ảnh động cho điểm bán", drive:"1krQ3ZlQt0RAhnC1wevfj19lEkcsGehg1", poster:"posm", dur:"0:27", r:"9:16"},
+  {title:"POSM 2", cat:"Motion", meta:"Hình ảnh động cho điểm bán", drive:"1VFiIc3AQcUSlYfzooW7Zpa6F295gmOF5", poster:"posm-2", dur:"0:27", r:"9:16"},
+  {title:"Post social Livotec", cat:"Social", meta:"Video social vuông 1:1", drive:"1IWPhFdLKS-vw0FW-9R6pbx9b3C8IliTv", poster:"livotec-social", dur:"0:34", r:"1:1"},
+  {title:"Highlight game", cat:"Social", meta:"Video dọc 9:16", drive:"1ZaExgBjvVGRB1J7V9sy0lS3Iof8kVd2G", poster:"highlight-game", dur:"1:26", r:"9:16"},
+  {title:"Highlight game 2", cat:"Social", meta:"Xem trên Google Drive", drive:"1QJXSOe37_-LJoS-r1xE_5slLnORmg-nu", r:"9:16"},
+  {title:"Giới thiệu Iran", cat:"Phim & Sự kiện", meta:"Xem trên Google Drive", drive:"1a_Ic73G4omY9XqHabPJ_jYWvTVuO4UOo", r:"16:9"},
+  {title:"Video Sinh Học AI", cat:"AI", meta:"Video tạo bằng AI", drive:"1Vxs1SRxMCadUhJoQ02Gm6Uxe7nj4zuwV", poster:"sinh-hoc-ai", dur:"4:34", r:"16:9"},
+  {title:"Ghibli EP174", cat:"AI", meta:"Xem trên Google Drive", drive:"1AaMI3rFOjDYu1Giv6Z3TCOOoq06OoPQD", r:"16:9"},
+  {title:"Ghibli EP179", cat:"AI", meta:"Xem trên Google Drive", drive:"1pX_vGB2Vahm0cQ39NG2RvQwxSUgungSX", r:"16:9"},
+  {title:"Ghibli EP199", cat:"AI", meta:"Xem trên Google Drive", drive:"1cdnQuCcwgvqD4MoUdrnJhDNji2TDWZAA", r:"16:9"},
+  {title:"Trống Đồng Pha Long", cat:"Phim & Sự kiện", meta:"Phim ngắn", drive:"1_YbEWyRf9Qjly-jsNjFulV0u7D2_XwhH", poster:"trong-dong-pha-long", dur:"2:20", r:"16:9"},
+  {title:"Tự quay - dựng hội làng", cat:"Phim & Sự kiện", meta:"Tự quay, tự dựng", drive:"1gIhmqF2hkoUnlq6pfxLejvZZEdM6mRaI", poster:"hoi-lang", dur:"3:40", r:"16:9"},
+  {title:"All of 2023", cat:"Phim & Sự kiện", meta:"Tổng hợp năm 2023", drive:"1FUsfBEDE5j1QDkjm86VxitAtZEUqVwVU", poster:"all-of-2023", dur:"4:26", r:"16:9"},
+  // drive: ID file Google Drive (đặt chế độ chia sẻ "Bất kỳ ai có đường liên kết")
+  {title:"Hai tượng hộ pháp", cat:"Phim & Sự kiện", meta:"Bảo vật quốc gia · xem trên Google Drive", drive:"1te9JC5NtfV96RErEhnMROQG61ngR1ClM", r:"16:9"},
+  {title:"Tượng phật Nhơn Thành", cat:"Phim & Sự kiện", meta:"Bảo vật quốc gia · xem trên Google Drive", drive:"1Os-_OxrOyMpfJXV6zu_vzTqs0md9r917", r:"16:9"},
+  {title:"Tượng Thái tổ Mạc Đăng Dung", cat:"Phim & Sự kiện", meta:"Bảo vật quốc gia · xem trên Google Drive", drive:"19hkEv7I-AK51cBul1IOK9XVZlLYPxu1K", r:"16:9"},
+];
+const TOOLS = ["Quay video","Video editing","Motion graphics","Chụp ảnh & retouch","Color balance","Video AI generative","Livestream","SEO & quản lý kênh YouTube"];
+const SKILLS = ["Điều phối nhân sự, phân chia việc và kiểm soát chất lượng đầu ra team Media","Quản lý kênh YouTube thương hiệu và tối ưu SEO, ảnh cover","Vận hành, set up livestream sự kiện","Dựng bối cảnh, đèn, phông cho buổi quay","Quản lý kho tài nguyên ảnh, video, audio","Nghiên cứu và hướng dẫn team ứng dụng AI vào công việc","Training nhân sự mới về edit video và YouTube"];
+/* ==================================== */
+
+const $ = s => document.querySelector(s);
+const grid = $("#grid"), modal = $("#modal"), player = $("#player");
+
+function render(f="all"){
+  grid.innerHTML = "";
+  PROJECTS.forEach((p,i)=>{
+    if(f!=="all" && p.cat!==f) return;
+    const el = document.createElement("article");
+    el.className = "card";
+    const poster = `posters/${p.poster||p.file}.jpg`;
+    const art = p.drive && !p.poster ? `<div class="gdrive"><b>${p.title}</b><small>Google Drive</small></div>` : `<div class="bgblur" style="background-image:url('${poster}')"></div><img src="${poster}" alt="" loading="lazy">`;
+    el.innerHTML = `<div class="thumb">${art}<span class="ar">${p.r}</span>${p.dur?`<span class="dur">${p.dur}</span>`:""}<span class="play"></span></div>
+      <div class="info"><span class="tag">${p.cat}</span><h3>${p.title}</h3><div class="meta">${p.meta}</div></div>`;
+    el.onclick = () => open(i);
+    grid.appendChild(el);
+  });
+}
+function open(i){
+  const p = PROJECTS[i], box = modal.querySelector(".box");
+  box.className = "box" + (p.r==="9:16"?" v":p.r==="1:1"?" s":"");
+  if(p.drive) player.innerHTML = `<iframe src="https://drive.google.com/file/d/${p.drive}/preview" allow="autoplay;fullscreen" allowfullscreen></iframe>`;
+  else player.innerHTML = `<video src="videos/${p.file}.mp4" poster="posters/${p.file}.jpg" controls autoplay playsinline></video>`;
+  modal.classList.add("open");
+}
+function close(){ modal.classList.remove("open"); player.innerHTML=""; }
+$("#close").onclick = close;
+modal.onclick = e => { if(e.target===modal) close(); };
+addEventListener("keydown", e => { if(e.key==="Escape") close(); });
+
+$("#filters").onclick = e => {
+  if(e.target.tagName!=="BUTTON") return;
+  document.querySelectorAll("#filters button").forEach(b=>b.classList.remove("on"));
+  e.target.classList.add("on"); render(e.target.dataset.f);
+};
+render();
+
+$("#tools").innerHTML = TOOLS.map(t=>`<span>${t}</span>`).join("");
+$("#bars").innerHTML = SKILLS.map(n=>`<li>${n}</li>`).join("");
+$("#y").textContent = new Date().getFullYear();
+
+/* ảnh chân dung: nếu có avatar.jpg cùng thư mục thì tự hiện */
+const img = new Image(); img.onload = () => { $("#avatar").innerHTML=""; $("#avatar").appendChild(img); }; img.alt="Ảnh chân dung"; img.src="avatar.jpg";
+
+/* hiệu ứng cuộn */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(!e.isIntersecting) return;
+  e.target.classList.add("in");
+  e.target.querySelectorAll(".bar i").forEach(b=>b.style.width=b.dataset.w+"%");
+  io.unobserve(e.target);
+}), {threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+
+/* ===== timeline Premiere / After Effects ===== */
+(function(){
+  const trk=document.getElementById("nleTrk"); if(!trk) return;
+  const rul=document.getElementById("nleRul"), ph=document.getElementById("nlePh"), tcv=document.getElementById("nletc");
+  const LEN=14000, FPS=30;
+  for(let i=0;i<8;i++){const t=document.createElement("span");t.style.left=(i*12.5)+"%";t.textContent="00:0"+(i*2)+":00";rul.appendChild(t)}
+  // [bắt đầu %, rộng %, tên, màu, hiệu ứng]
+  const ROWS=[
+    {kf:[10,22,35,48,60,74,88]},
+    [[5,19,"Title_KAROFI","g","up"],[33,18,"Lower third","g","slide"],[60,15,"Logo reveal","g","zoom"],[82,15,"End card","g","fade"]],
+    [[9,22,"B-roll_03","v","slider"],[36,24,"Overlay_light","fx","fade"],[64,26,"B-roll_07","v","up"]],
+    [[0,18,"Intro","v","slide"],[18,26,"TVC_S68E","v","slide"],[44,22,"Motion Social","v","fade"],[66,17,"Highlight","v","zoom"],[83,17,"Outro","v","slider"]],
+    [[0,50,"Voice_over","a","slide"],[52,48,"Voice_02","a","slider"]],
+    [[0,100,"Music_bed.wav","a","fade"]]
+  ];
+  const items=[];
+  ROWS.forEach(r=>{
+    const row=document.createElement("div");row.className="row";trk.insertBefore(row,ph);
+    if(r.kf){const l=document.createElement("i");l.className="kfline";row.appendChild(l);items.push({el:l,s:r.kf[0]-2});
+      r.kf.forEach(p=>{const k=document.createElement("i");k.className="kf";k.style.left=p+"%";row.appendChild(k);items.push({el:k,s:p})});return}
+    r.forEach(([s0,w,n,c,fx])=>{const e=document.createElement("i");e.className="c "+c;e.dataset.fx=fx;e.style.left=s0+"%";e.style.width=w+"%";e.innerHTML="<b>"+n+"</b>";row.appendChild(e);items.push({el:e,s:s0})});
+  });
+  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const pad=n=>String(n).padStart(2,"0");
+  let last=0;
+  function frame(now){
+    const t=reduce?LEN*.6:(now%LEN), p=t/LEN*100;
+    if(t<last) items.forEach(i=>i.el.classList.remove("on"));   // vòng mới: các clip mờ/trượt ra
+    last=t;
+    ph.style.left=p+"%";
+    items.forEach(i=>{ if(p>=i.s) i.el.classList.add("on"); });
+    const f=Math.floor(t/1000*FPS);
+    tcv.textContent="00:"+pad(Math.floor(f/1800)%60)+":"+pad(Math.floor(f/30)%60)+":"+pad(f%30);
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* timecode */
+const tc=document.getElementById("tc"), t0=Date.now();
+setInterval(()=>{const f=Math.floor((Date.now()-t0)/1000*30),p=n=>String(n).padStart(2,"0");
+ tc.textContent=`${p(Math.floor(f/108000)%100)}:${p(Math.floor(f/1800)%60)}:${p(Math.floor(f/30)%60)}:${p(f%30)}`},33);
+/* đếm số */
+document.querySelectorAll("[data-count]").forEach(el=>{
+  const to=+el.dataset.count, t0=performance.now();
+  (function tick(t){ const k=Math.min((t-t0)/1400,1); el.textContent=Math.round(to*(1-Math.pow(1-k,3)))+(el.dataset.suffix||""); if(k<1) requestAnimationFrame(tick); })(t0);
+});
+</script>
+</body>
+</html>
