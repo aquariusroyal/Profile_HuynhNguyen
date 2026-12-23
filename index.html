@@ -407,7 +407,7 @@ h2.in::after,.reveal.in h2::after{width:84px}
 
 <section id="about" style="background:var(--soft);border-block:1px solid var(--line)">
   <div class="wrap about">
-    <div class="avatar reveal" id="avatar">Ảnh chân dung<br>(thay file avatar.jpg)</div>
+    <div class="avatar reveal" id="avatar">Ảnh chân dung</div>
     <div class="reveal">
       <span class="eyebrow">Giới thiệu</span>
       <h2>Xin chào, mình là Quốc Huynh.</h2>
@@ -604,8 +604,8 @@ const PHOTOS = [
   draw();
 })();
 
-/* ảnh chân dung: nếu có avatar.jpg cùng thư mục thì tự hiện */
-const img = new Image(); img.onload = () => { $("#avatar").innerHTML=""; $("#avatar").appendChild(img); }; img.alt="Ảnh chân dung"; img.src="avatar.jpg";
+/* ảnh đại diện (lấy từ Google Drive) */
+const img = new Image(); img.onload = () => { $("#avatar").innerHTML=""; $("#avatar").appendChild(img); }; img.alt="Ảnh chân dung Nguyễn Quốc Huynh"; img.referrerPolicy="no-referrer"; img.src="https://drive.google.com/thumbnail?id=17Z2XM4Brzy14_5sEzgPncNOnM__sCQtA&sz=w1200";
 
 /* hiệu ứng cuộn */
 const io = new IntersectionObserver(es => es.forEach(e => {
