@@ -261,6 +261,7 @@ h2.in::after,.reveal.in h2::after{width:84px}
 .thumb .gdrive{background-size:220% 220%!important;animation:shift 9s ease-in-out infinite}
 .card[data-cat="AI"] .gdrive{background:linear-gradient(135deg,#3b2d6b,#7d7bd6,#2b3a5e)}
 .card[data-cat="Motion"] .gdrive{background:linear-gradient(135deg,#7a2f4d,#e58aa8,#4a2440)}
+.card[data-cat="Game"] .gdrive{background:linear-gradient(135deg,#2a1f6b,#8a4fd0,#1b2450)}
 .card[data-cat="Social"] .gdrive{background:linear-gradient(135deg,#1f5f52,#4bb58e,#1d3b45)}
 .card[data-cat="Phim & Sự kiện"] .gdrive{background:linear-gradient(135deg,#7a4a1f,#d9a54d,#3f2b1a)}
 .card[data-cat="Quảng cáo"] .gdrive{background:linear-gradient(135deg,#0b5f8a,#2aa7e0,#123a55)}
@@ -348,6 +349,7 @@ h2.in::after,.reveal.in h2::after{width:84px}
       <button data-f="Quảng cáo">Quảng cáo</button>
       <button data-f="Motion">Motion</button>
       <button data-f="Social">Social</button>
+      <button data-f="Game">Game</button>
       <button data-f="AI">Video AI</button>
       <button data-f="Phim & Sự kiện">Phim &amp; Sự kiện</button>
     </div>
@@ -463,7 +465,9 @@ const PROJECTS = [
   {title:"Giới thiệu sản phẩm máy lọc nước SA5", cat:"Quảng cáo", meta:"KAROFI · Video giới thiệu sản phẩm", drive:"1Acy27EUc7L-fCUL9cq0d-6Q2_dLpk_BL", poster:"sa5", dur:"2:44", r:"16:9"},
   {title:"Giới thiệu máy hút bụi", cat:"Quảng cáo", meta:"Video giới thiệu sản phẩm · 4K", drive:"1dqybudCApSE6WK98CC_RYZls6tAtYXsj", poster:"may-hut-bui", dur:"1:00", r:"16:9"},
   {title:"SCELL", cat:"Quảng cáo", meta:"Xem trên Google Drive", drive:"1pHCWUWwcccg_N5SsV6uNltiUCG7YmLCX", r:"16:9"},
-  {title:"Mascot KAROFI", cat:"AI", meta:"KAROFI · Xem trên Google Drive", drive:"1pOJ3iJmnzV8yEll3rENGao9JnUwH0qom", r:"16:9"},
+  {title:"KAROFI HydroFlex SV8", cat:"Quảng cáo", meta:"KAROFI · Xem trên Google Drive", drive:"1tKjP10ZVSfOTg_U1EoUnzJhjL6HEIwNv", r:"16:9"},
+  {title:"KAROFI SV10", cat:"Quảng cáo", meta:"KAROFI · Xem trên Google Drive", drive:"1Nzeq0t3DKPvZ-DcjYHOstLT9A2CCREG-", r:"16:9"},
+  {title:"Mascot KAROFI",cat:"AI", meta:"KAROFI · Xem trên Google Drive", drive:"1pOJ3iJmnzV8yEll3rENGao9JnUwH0qom", r:"16:9"},
   {title:"Motion Social", cat:"Motion", meta:"Motion graphics cho mạng xã hội", drive:"1dWKDHRhKQJ4f4TLNA3JTkujPpFfEhGks", poster:"motion-social", dur:"0:30", r:"9:16"},
   {title:"POSM", cat:"Motion", meta:"Hình ảnh động cho điểm bán", drive:"1krQ3ZlQt0RAhnC1wevfj19lEkcsGehg1", poster:"posm", dur:"0:27", r:"9:16"},
   {title:"POSM 2", cat:"Motion", meta:"Hình ảnh động cho điểm bán", drive:"1VFiIc3AQcUSlYfzooW7Zpa6F295gmOF5", poster:"posm-2", dur:"0:27", r:"9:16"},
@@ -474,7 +478,12 @@ const PROJECTS = [
   {title:"Post social Livotec", cat:"Social", meta:"Video social vuông 1:1", drive:"1IWPhFdLKS-vw0FW-9R6pbx9b3C8IliTv", poster:"livotec-social", dur:"0:34", r:"1:1"},
   {title:"Highlight game", cat:"Social", meta:"Video dọc 9:16", drive:"1ZaExgBjvVGRB1J7V9sy0lS3Iof8kVd2G", poster:"highlight-game", dur:"1:26", r:"9:16"},
   {title:"Highlight game 2", cat:"Social", meta:"Xem trên Google Drive", drive:"1QJXSOe37_-LJoS-r1xE_5slLnORmg-nu", r:"9:16"},
-  {title:"Giới thiệu Iran", cat:"Phim & Sự kiện", meta:"Xem trên Google Drive", drive:"1a_Ic73G4omY9XqHabPJ_jYWvTVuO4UOo", r:"16:9"},
+  {title:"Highlight game – Freya", cat:"Game", meta:"Video dọc 9:16", drive:"1L1EBDI8bQ8rVIeKl7cQLHJwHiRQd6hrK", r:"9:16"},
+  {title:"Highlight game – Maniac", cat:"Game", meta:"Video dọc 9:16", drive:"18xBUHHMXSVUiBT5K32zHGXL7x6NpE3ov", r:"9:16"},
+  {title:"Social Platinum Series", cat:"Motion", meta:"KAROFI · Video dọc 9:16", drive:"1-QMuGK_YLFzZNDp2H6KxV5dSmzD_v2zB", r:"9:16"},
+  {title:"Kỷ nguyên sống khỏe", cat:"Motion", meta:"KAROFI · Video dọc 9:16", drive:"1QGjn_0aWCjIyhgE9fwLCOAVRPO-Fcis9", r:"9:16"},
+  {title:"KAROFI Platinum SA5", cat:"Motion", meta:"KAROFI · Video dọc 9:16", drive:"1RUQNVu9lTl_aLWBTcBfEwGIrVaIxQvBK", r:"9:16"},
+  {title:"Giới thiệu Iran",cat:"Phim & Sự kiện", meta:"Xem trên Google Drive", drive:"1a_Ic73G4omY9XqHabPJ_jYWvTVuO4UOo", r:"16:9"},
   {title:"Video Sinh Học AI", cat:"AI", meta:"Video tạo bằng AI", drive:"1Vxs1SRxMCadUhJoQ02Gm6Uxe7nj4zuwV", poster:"sinh-hoc-ai", dur:"4:34", r:"16:9"},
   {title:"Ghibli EP174", cat:"AI", meta:"Xem trên Google Drive", drive:"1AaMI3rFOjDYu1Giv6Z3TCOOoq06OoPQD", r:"16:9"},
   {title:"Ghibli EP179", cat:"AI", meta:"Xem trên Google Drive", drive:"1pX_vGB2Vahm0cQ39NG2RvQwxSUgungSX", r:"16:9"},
